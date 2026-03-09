@@ -67,7 +67,7 @@ export default function UsersPage() {
           <h1 className="text-2xl font-bold text-gray-900">User Management</h1>
           <p className="text-gray-500 text-sm">Manage user accounts and roles</p>
         </div>
-        <button onClick={() => { resetForm(); setEditing(null); setShowForm(true); }} className="btn-primary">
+        <button onClick={() => { resetForm(); setEditing(null); setShowForm(true); }} className="btn-primary" aria-label="Create new user">
           + Create User
         </button>
       </div>
@@ -75,32 +75,32 @@ export default function UsersPage() {
       {showForm && (
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 mb-5">
           <h2 className="font-semibold mb-4">{editing ? 'Edit User' : 'New User'}</h2>
-          <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3">
+          <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3" aria-label={editing ? 'Edit user form' : 'New user form'}>
             <div>
-              <label className="label">Full Name</label>
-              <input className="input" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} required />
+              <label htmlFor="user-name" className="label">Full Name</label>
+              <input id="user-name" className="input" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} required aria-required="true" />
             </div>
             {!editing && (
               <>
                 <div>
-                  <label className="label">Email</label>
-                  <input type="email" className="input" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} required />
+                  <label htmlFor="user-email" className="label">Email</label>
+                  <input id="user-email" type="email" className="input" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} required aria-required="true" />
                 </div>
                 <div>
-                  <label className="label">Password</label>
-                  <input type="password" className="input" value={form.password} onChange={e => setForm(p => ({ ...p, password: e.target.value }))} required />
+                  <label htmlFor="user-password" className="label">Password</label>
+                  <input id="user-password" type="password" className="input" value={form.password} onChange={e => setForm(p => ({ ...p, password: e.target.value }))} required aria-required="true" autoComplete="new-password" />
                 </div>
               </>
             )}
             <div>
-              <label className="label">Role</label>
-              <select className="input" value={form.role} onChange={e => setForm(p => ({ ...p, role: e.target.value }))}>
+              <label htmlFor="user-role" className="label">Role</label>
+              <select id="user-role" className="input" value={form.role} onChange={e => setForm(p => ({ ...p, role: e.target.value }))}>
                 {ROLES.map(r => <option key={r}>{r}</option>)}
               </select>
             </div>
             <div>
-              <label className="label">Group ID (optional)</label>
-              <input className="input" placeholder="e.g. GRP-001" value={form.groupId} onChange={e => setForm(p => ({ ...p, groupId: e.target.value }))} />
+              <label htmlFor="user-group" className="label">Group ID (optional)</label>
+              <input id="user-group" className="input" placeholder="e.g. GRP-001" value={form.groupId} onChange={e => setForm(p => ({ ...p, groupId: e.target.value }))} />
             </div>
             {editing && (
               <div>
@@ -121,7 +121,7 @@ export default function UsersPage() {
       )}
 
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <table className="w-full text-sm">
+        <table className="w-full text-sm" aria-label="User accounts list">
           <thead className="bg-gray-50 border-b">
             <tr>
               {['Name', 'Email', 'Role', 'Group', 'Status', 'Created', ''].map(h => (

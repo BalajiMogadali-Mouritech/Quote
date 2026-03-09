@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';
 import { useQuery } from '@tanstack/react-query';
 import { quotesApi } from '../../services/api';
+import AccessibilityPanel from '../AccessibilityPanel';
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
 const Icon = {
@@ -58,11 +59,12 @@ const NavItem = ({ to, label, icon, badge, collapsed }: NavItemProps) => (
   <NavLink
     to={to}
     title={collapsed ? label : undefined}
+    aria-label={badge !== undefined && badge > 0 ? `${label} (${badge} pending)` : label}
     className={({ isActive }) =>
       `nav-item ${isActive ? 'nav-item-active' : 'nav-item-inactive'} ${collapsed ? 'justify-center px-2' : ''}`
     }
   >
-    <span className="flex-shrink-0 relative">
+    <span className="flex-shrink-0 relative" aria-hidden="true">
       {icon}
       {badge !== undefined && badge > 0 && (
         <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">
@@ -72,7 +74,7 @@ const NavItem = ({ to, label, icon, badge, collapsed }: NavItemProps) => (
     </span>
     {!collapsed && <span className="flex-1 truncate">{label}</span>}
     {!collapsed && badge !== undefined && badge > 0 && (
-      <span className="ml-auto bg-red-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
+      <span className="ml-auto bg-red-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center" aria-hidden="true">
         {badge}
       </span>
     )}
@@ -126,8 +128,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex h-screen bg-slate-50 overflow-hidden">
+      {/* Skip navigation for screen reader / keyboard users */}
+      <a href="#main-content" className="skip-nav">
+        Skip to main content
+      </a>
+
       {/* ── Sidebar ── */}
       <aside
+        role="navigation"
+        aria-label="Main navigation"
         className={`flex flex-col bg-slate-900 transition-all duration-300 flex-shrink-0 ${
           collapsed ? 'w-16' : 'w-64'
         }`}
@@ -152,7 +161,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Navigation */}
-        <nav className={`flex-1 overflow-y-auto py-4 space-y-0.5 ${collapsed ? 'px-2' : 'px-3'}`}>
+        <nav aria-label="Primary" className={`flex-1 overflow-y-auto py-4 space-y-0.5 ${collapsed ? 'px-2' : 'px-3'}`}>
           {!collapsed && <SectionLabel>Main</SectionLabel>}
           <NavItem to="/dashboard" label="Dashboard" icon={Icon.dashboard} collapsed={collapsed} />
           <NavItem
@@ -179,6 +188,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           )}
         </nav>
 
+        {/* Accessibility settings */}
+        <div className="border-t border-slate-700/50">
+          <AccessibilityPanel collapsed={collapsed} />
+        </div>
+
         {/* Bottom: User + collapse toggle */}
         <div className="flex-shrink-0 border-t border-slate-700/50">
           {/* User info */}
@@ -187,6 +201,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 ${
                 roleColor[user?.role ?? ''] ?? 'bg-slate-600'
               }`}
+              role="img"
+              aria-label={`${user?.name}, role: ${user?.role}`}
             >
               {initials}
             </div>
@@ -206,7 +222,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               title="Sign out"
               className="flex items-center gap-2 text-slate-400 hover:text-red-400 transition-colors text-xs font-medium py-1.5 px-2 rounded-lg hover:bg-slate-800"
             >
-              {Icon.logout}
+              <span aria-hidden="true">{Icon.logout}</span>
               {!collapsed && <span>Sign out</span>}
             </button>
 
@@ -238,15 +254,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* ── Main content ── */}
-      <main className="flex-1 overflow-auto flex flex-col min-w-0">
+      <main id="main-content" className="flex-1 overflow-auto flex flex-col min-w-0" role="main" aria-label="Page content">
         {/* Top bar */}
-        <header className="h-16 bg-white border-b border-slate-100 flex items-center justify-between px-6 flex-shrink-0 shadow-sm">
+        <header className="h-16 bg-white border-b border-slate-100 flex items-center justify-between px-6 flex-shrink-0 shadow-sm" role="banner">
           <div className="flex items-center gap-3">
             <div className="text-slate-400 text-sm">
               Welcome back, <span className="font-semibold text-slate-700">{user?.name}</span>
             </div>
             {pendingCount > 0 && isManager && (
-              <span className="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-full animate-pulse">
+              <span className="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-full animate-pulse" role="status" aria-live="polite">
                 {pendingCount} pending approval{pendingCount > 1 ? 's' : ''}
               </span>
             )}

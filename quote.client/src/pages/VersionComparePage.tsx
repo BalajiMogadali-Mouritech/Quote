@@ -151,7 +151,7 @@ export default function VersionComparePage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-64">
+      <div className="flex items-center justify-center h-64" role="status" aria-busy="true">
         <div className="text-gray-400 text-sm">Loading versions…</div>
       </div>
     );
@@ -176,6 +176,7 @@ export default function VersionComparePage() {
         <button
           onClick={() => navigate(`/quotes/${qid}`)}
           className="text-sm text-blue-600 hover:underline mb-2 inline-flex items-center gap-1"
+          aria-label="Back to quote detail"
         >
           ← Back to Quote
         </button>
@@ -209,7 +210,7 @@ export default function VersionComparePage() {
           <p className="text-xs text-gray-400">▲▼ differences relative to V1 (baseline)</p>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full text-sm" aria-label="Version comparison table">
             <thead className="bg-gray-50">
               <tr>
                 <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide w-44">Metric</th>

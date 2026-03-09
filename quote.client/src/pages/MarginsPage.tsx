@@ -52,7 +52,7 @@ export default function MarginsPage() {
         </p>
       </div>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 text-sm text-blue-800">
+      <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 text-sm text-blue-800" role="note" aria-label="Margin configuration logic">
         <strong>Margin Logic:</strong> If an individual margin exists → apply it. Else if a group margin exists → apply it. Otherwise → apply the global margin.
         <br />
         <strong>Formula:</strong> Final Price = Total Cost ÷ (1 − Margin%)
@@ -61,32 +61,32 @@ export default function MarginsPage() {
       {/* Form */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 mb-5">
         <h2 className="font-semibold mb-4">Add / Update Margin</h2>
-        <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3">
+        <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3" aria-label="Margin configuration form">
           <div>
-            <label className="label">Level</label>
-            <select className="input" value={form.level} onChange={e => setForm(p => ({ ...p, level: e.target.value }))}>
+            <label htmlFor="margin-level" className="label">Level</label>
+            <select id="margin-level" className="input" value={form.level} onChange={e => setForm(p => ({ ...p, level: e.target.value }))}>
               <option>Global</option>
               <option>Group</option>
               <option>Individual</option>
             </select>
           </div>
           <div>
-            <label className="label">Margin %</label>
-            <input type="number" step="0.01" min="0" max="99.99" className="input"
+            <label htmlFor="margin-percent" className="label">Margin %</label>
+            <input id="margin-percent" type="number" step="0.01" min="0" max="99.99" className="input"
               placeholder="e.g. 25" value={form.marginPercent}
               onChange={e => setForm(p => ({ ...p, marginPercent: e.target.value }))} required />
           </div>
           {form.level === 'Group' && (
             <div className="col-span-2">
-              <label className="label">Group ID</label>
-              <input className="input" placeholder="e.g. GRP-001" value={form.groupId}
+              <label htmlFor="margin-group" className="label">Group ID</label>
+              <input id="margin-group" className="input" placeholder="e.g. GRP-001" value={form.groupId}
                 onChange={e => setForm(p => ({ ...p, groupId: e.target.value }))} />
             </div>
           )}
           {form.level === 'Individual' && (
             <div className="col-span-2">
-              <label className="label">User ID</label>
-              <input type="number" className="input" placeholder="User ID" value={form.userId}
+              <label htmlFor="margin-user" className="label">User ID</label>
+              <input id="margin-user" type="number" className="input" placeholder="User ID" value={form.userId}
                 onChange={e => setForm(p => ({ ...p, userId: e.target.value }))} />
             </div>
           )}
@@ -100,7 +100,7 @@ export default function MarginsPage() {
 
       {/* Margin list */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <table className="w-full text-sm">
+        <table className="w-full text-sm" aria-label="Configured margins list">
           <thead className="bg-gray-50 border-b">
             <tr>
               {['Level', 'Group ID', 'User ID', 'Margin %', ''].map(h => (

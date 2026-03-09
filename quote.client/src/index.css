@@ -15,6 +15,222 @@
   ::-webkit-scrollbar-track  { background: transparent; }
   ::-webkit-scrollbar-thumb  { background: #cbd5e1; border-radius: 99px; }
   ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  /* ─── Skip navigation link (screen reader / keyboard users) ───────── */
+  .skip-nav {
+    @apply absolute -top-10 left-4 z-50 bg-blue-600 text-white px-4 py-2 rounded-b-lg
+           text-sm font-semibold transition-all focus:top-0;
+  }
+
+  /* ─── Focus indicators — enhanced for keyboard/screen reader users ── */
+  *:focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  /* ─── Reduced motion preference ─────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ─── High Contrast Mode ────────────────────────────────────────── */
+  .hc-mode body {
+    background-color: #000;
+    color: #fff;
+  }
+
+  .hc-mode .card,
+  .hc-mode .bg-white,
+  .hc-mode .bg-slate-50 {
+    background-color: #000 !important;
+    border-color: #fff !important;
+    color: #fff !important;
+  }
+
+  .hc-mode .text-slate-400,
+  .hc-mode .text-slate-500,
+  .hc-mode .text-slate-600,
+  .hc-mode .text-slate-700,
+  .hc-mode .text-slate-800,
+  .hc-mode .text-slate-900,
+  .hc-mode .text-gray-400,
+  .hc-mode .text-gray-500,
+  .hc-mode .text-gray-600,
+  .hc-mode .text-gray-700,
+  .hc-mode .text-gray-800,
+  .hc-mode .text-gray-900 {
+    color: #fff !important;
+  }
+
+  .hc-mode .border-slate-100,
+  .hc-mode .border-slate-200,
+  .hc-mode .border-gray-100,
+  .hc-mode .border-gray-200 {
+    border-color: #fff !important;
+  }
+
+  .hc-mode *:focus-visible {
+    outline: 3px solid #ffff00;
+    outline-offset: 2px;
+  }
+
+  .hc-mode .btn-primary {
+    background-color: #ffff00 !important;
+    color: #000 !important;
+    border: 2px solid #ffff00 !important;
+  }
+
+  .hc-mode .btn-secondary {
+    background-color: #000 !important;
+    color: #fff !important;
+    border: 2px solid #fff !important;
+  }
+
+  .hc-mode .btn-danger {
+    background-color: #ff0000 !important;
+    color: #fff !important;
+    border: 2px solid #ff0000 !important;
+  }
+
+  .hc-mode .btn-success {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border: 2px solid #00ff00 !important;
+  }
+
+  .hc-mode .input {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+  }
+
+  .hc-mode .data-table thead {
+    background-color: #111 !important;
+  }
+
+  .hc-mode .data-table tbody tr:hover {
+    background-color: #222 !important;
+  }
+
+  /* ─── Color Blind Mode ──────────────────────────────────────────── */
+  /* Uses colorblind-safe palette (Okabe-Ito / Wong)
+     Adds patterns, shapes, and text labels alongside colors */
+
+  /* Status badge overrides — distinct patterns + safe colors */
+  .cb-mode .badge-draft {
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 2px solid #999 !important;
+    border-style: dashed !important;
+  }
+
+  .cb-mode .badge-submitted {
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 2px solid #e69f00 !important;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 3px,
+      rgba(230, 159, 0, 0.15) 3px,
+      rgba(230, 159, 0, 0.15) 6px
+    ) !important;
+  }
+
+  .cb-mode .badge-approved {
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 2px solid #009e73 !important;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 158, 115, 0.15) 3px,
+      rgba(0, 158, 115, 0.15) 6px
+    ) !important;
+  }
+
+  .cb-mode .badge-rejected {
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 2px solid #d55e00 !important;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 3px,
+      rgba(213, 94, 0, 0.15) 3px,
+      rgba(213, 94, 0, 0.15) 6px
+    ) !important;
+  }
+
+  .cb-mode .badge-finalized {
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 2px solid #0072b2 !important;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 114, 178, 0.15) 3px,
+      rgba(0, 114, 178, 0.15) 6px
+    ) !important;
+  }
+
+  /* Stat card left borders — use patterns instead of just color */
+  .cb-mode .border-l-blue-500    { border-left-style: solid !important; }
+  .cb-mode .border-l-emerald-500 { border-left-style: double !important; border-left-width: 6px !important; }
+  .cb-mode .border-l-amber-500   { border-left-style: dashed !important; }
+  .cb-mode .border-l-violet-500  { border-left-style: dotted !important; border-left-width: 6px !important; }
+  .cb-mode .border-l-slate-400   { border-left-style: dashed !important; }
+
+  /* Equipment vs Labour type badges — add shapes */
+  .cb-mode .bg-blue-100.text-blue-700 {
+    border: 2px solid #0072b2 !important;
+    background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,114,178,0.1) 2px, rgba(0,114,178,0.1) 4px) !important;
+  }
+
+  .cb-mode .bg-orange-100.text-orange-700 {
+    border: 2px solid #e69f00 !important;
+    background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(230,159,0,0.1) 2px, rgba(230,159,0,0.1) 4px) !important;
+  }
+
+  /* Active/Inactive status — add symbols */
+  .cb-mode .bg-green-100.text-green-700::before {
+    content: "✓ ";
+  }
+
+  .cb-mode .bg-red-100.text-red-700::before {
+    content: "✕ ";
+  }
+
+  /* Role badges in colorblind mode */
+  .cb-mode .bg-red-100.text-red-700 {
+    border: 2px solid #d55e00 !important;
+  }
+  .cb-mode .bg-blue-100.text-blue-700 {
+    border: 2px solid #0072b2 !important;
+  }
+  .cb-mode .bg-gray-100.text-gray-700 {
+    border: 2px solid #999 !important;
+  }
+
+  /* Workflow progress dots — use shapes instead of just color fills */
+  .cb-mode .bg-red-500 {
+    background-image: repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(255,255,255,0.3) 2px, rgba(255,255,255,0.3) 4px) !important;
+  }
+
+  /* Pricing ring and cost bar — use pattern overlays */
+  .cb-mode .bg-blue-500 {
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.2) 2px, rgba(255,255,255,0.2) 4px) !important;
+  }
+
+  .cb-mode .bg-orange-400 {
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.2) 2px, rgba(255,255,255,0.2) 4px) !important;
+  }
 }
 
 @layer components {

@@ -53,34 +53,36 @@ export default function CreateQuoteModal({ onClose, onCreated }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="create-quote-title">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg">
         <div className="flex items-center justify-between px-6 py-4 border-b">
-          <h2 className="font-bold text-gray-900">Create New Quote</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">✕</button>
+          <h2 id="create-quote-title" className="font-bold text-gray-900">Create New Quote</h2>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600" aria-label="Close dialog">✕</button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-6 space-y-4" aria-label="Create quote form">
           {/* Quote Info */}
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
-              <label className="label">Quote Name / Reference</label>
-              <input className="input" value={quoteName} onChange={e => setQuoteName(e.target.value)}
-                placeholder="e.g. Project Alpha - Infrastructure" required />
+              <label htmlFor="quote-name" className="label">Quote Name / Reference</label>
+              <input id="quote-name" className="input" value={quoteName} onChange={e => setQuoteName(e.target.value)}
+                placeholder="e.g. Project Alpha - Infrastructure" required aria-required="true" />
             </div>
             <div>
-              <label className="label">Quote Date</label>
-              <input type="date" className="input" value={quoteDate}
-                onChange={e => setQuoteDate(e.target.value)} required />
+              <label htmlFor="quote-date" className="label">Quote Date</label>
+              <input id="quote-date" type="date" className="input" value={quoteDate}
+                onChange={e => setQuoteDate(e.target.value)} required aria-required="true" />
             </div>
           </div>
 
           {/* Customer tabs */}
           <div>
             <label className="label">Customer</label>
-            <div className="flex gap-2 mb-3">
+            <div className="flex gap-2 mb-3" role="tablist" aria-label="Customer selection method">
               {(['new', 'existing'] as const).map(t => (
                 <button key={t} type="button"
+                  role="tab"
+                  aria-selected={tab === t}
                   onClick={() => setTab(t)}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium ${tab === t ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                 >

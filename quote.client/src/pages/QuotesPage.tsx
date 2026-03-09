@@ -17,10 +17,17 @@ const STATUS_META: Record<string, { badge: string; dot: string }> = {
 
 function StatusBadge({ status }: { status: string }) {
   const meta = STATUS_META[status] ?? { badge: 'badge badge-draft', dot: 'bg-slate-400' };
+  const statusLabels: Record<string, string> = {
+    Draft: '✏ Draft',
+    Submitted: '⏳ Submitted',
+    Approved: '✓ Approved',
+    Rejected: '✗ Rejected',
+    Finalized: '■ Finalized',
+  };
   return (
-    <span className={meta.badge}>
-      <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} />
-      {status}
+    <span className={meta.badge} role="status">
+      <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} aria-hidden="true" />
+      <span aria-label={`Status: ${status}`}>{statusLabels[status] ?? status}</span>
     </span>
   );
 }
@@ -151,7 +158,7 @@ export default function QuotesPage() {
 
       {/* ── Search ── */}
       <div className="relative max-w-sm">
-        <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803 7.5 7.5 0 0016.803 15.803z" />
         </svg>
         <input
@@ -159,11 +166,13 @@ export default function QuotesPage() {
           placeholder="Search by name, ID, or customer…"
           value={search}
           onChange={e => setSearch(e.target.value)}
+          aria-label="Search quotes by name, ID, or customer"
         />
         {search && (
           <button
             onClick={() => setSearch('')}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            aria-label="Clear search"
           >
             ✕
           </button>
@@ -222,6 +231,10 @@ export default function QuotesPage() {
                     key={q.id}
                     className="cursor-pointer"
                     onClick={() => navigate(`/quotes/${q.id}`)}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/quotes/${q.id}`); }}}
+                    tabIndex={0}
+                    role="link"
+                    aria-label={`Quote ${q.quoteId}: ${q.quoteName} for ${q.customerName}, status ${q.status}, final price $${q.finalPrice?.toLocaleString()}`}
                   >
                     <td className="font-mono text-blue-600 text-xs font-semibold">{q.quoteId}</td>
                     <td>

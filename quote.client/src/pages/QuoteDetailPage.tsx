@@ -17,10 +17,17 @@ const STATUS_META: Record<string, { badge: string; dot: string; step: number }> 
 
 function StatusBadge({ status }: { status: string }) {
   const meta = STATUS_META[status] ?? { badge: 'badge badge-draft', dot: 'bg-slate-400', step: 0 };
+  const statusLabels: Record<string, string> = {
+    Draft: '✏ Draft',
+    Submitted: '⏳ Submitted',
+    Approved: '✓ Approved',
+    Rejected: '✗ Rejected',
+    Finalized: '■ Finalized',
+  };
   return (
-    <span className={`${meta.badge} text-sm px-3 py-1.5`}>
-      <span className={`w-2 h-2 rounded-full ${meta.dot}`} />
-      {status}
+    <span className={`${meta.badge} text-sm px-3 py-1.5`} role="status">
+      <span className={`w-2 h-2 rounded-full ${meta.dot}`} aria-hidden="true" />
+      <span aria-label={`Status: ${status}`}>{statusLabels[status] ?? status}</span>
     </span>
   );
 }
@@ -32,7 +39,7 @@ function WorkflowProgress({ status }: { status: string }) {
   const step = STATUS_META[status]?.step ?? 0;
   const isRejected = status === 'Rejected';
   return (
-    <div className="flex items-center gap-0">
+    <div className="flex items-center gap-0" role="progressbar" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={STEPS.length} aria-label={`Workflow progress: ${status}`}>
       {STEPS.map((label, i) => {
         const done = i < step;
         const active = i === step;
@@ -73,9 +80,9 @@ function PricingRing({ marginPercent, totalCost, finalPrice }: { marginPercent: 
   const circ = 2 * Math.PI * r;
   const dashoffset = circ * (1 - marginPercent / 100);
   return (
-    <div className="flex items-center gap-5 py-2">
+    <div className="flex items-center gap-5 py-2" role="group" aria-label={`Pricing: total cost $${totalCost.toLocaleString()}, margin ${marginPercent}%, final price $${finalPrice.toLocaleString()}`}>
       <div className="relative flex-shrink-0">
-        <svg width="88" height="88" viewBox="0 0 88 88">
+        <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label={`Margin: ${marginPercent}%`}>
           <circle cx="44" cy="44" r={r} fill="none" stroke="#f1f5f9" strokeWidth="8" />
           <circle
             cx="44" cy="44" r={r} fill="none"
@@ -232,9 +239,9 @@ export default function QuoteDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="p-8 flex items-center justify-center min-h-[400px]">
+      <div className="p-8 flex items-center justify-center min-h-[400px]" role="status" aria-busy="true" aria-label="Loading quote">
         <div className="flex items-center gap-3 text-slate-400">
-          <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
           </svg>
@@ -257,8 +264,8 @@ export default function QuoteDetailPage() {
     <div className="p-6 max-w-[1200px] mx-auto space-y-6 animate-fade-in">
       {/* ── Back + header ── */}
       <div>
-        <button onClick={() => navigate('/quotes')} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 transition-colors mb-4">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <button onClick={() => navigate('/quotes')} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 transition-colors mb-4" aria-label="Back to Quotes list">
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
           </svg>
           Back to Quotes

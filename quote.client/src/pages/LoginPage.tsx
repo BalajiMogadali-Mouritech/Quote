@@ -33,7 +33,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4" role="main" aria-label="Sign in page">
       <div className="w-full max-w-[840px] bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden flex">
 
         {/* ── Left column: branding strip ── */}
@@ -100,12 +100,13 @@ export default function LoginPage() {
             <p className="text-slate-500 text-sm mt-1">Enter your credentials below to continue</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Sign in form">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              <label htmlFor="login-email" className="block text-sm font-medium text-slate-700 mb-1.5">
                 Email address
               </label>
               <input
+                id="login-email"
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
@@ -115,15 +116,18 @@ export default function LoginPage() {
                 placeholder="you@company.com"
                 required
                 autoFocus
+                autoComplete="email"
+                aria-required="true"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-sm font-medium text-slate-700">Password</label>
+                <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">Password</label>
               </div>
               <div className="relative">
                 <input
+                  id="login-password"
                   type={showPw ? 'text' : 'password'}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
@@ -132,11 +136,14 @@ export default function LoginPage() {
                              focus:border-transparent bg-white transition pr-10"
                   placeholder="••••••••"
                   required
+                  autoComplete="current-password"
+                  aria-required="true"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPw(v => !v)}
                   tabIndex={-1}
+                  aria-label={showPw ? 'Hide password' : 'Show password'}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 >
                   {showPw ? (
@@ -156,6 +163,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
+              aria-busy={loading}
               className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold
                          rounded-lg py-2.5 transition-colors flex items-center justify-center gap-2 mt-1"
             >
@@ -176,12 +184,14 @@ export default function LoginPage() {
             <p className="text-xs text-slate-400 font-medium mb-3 uppercase tracking-wide">
               Test accounts — click to fill
             </p>
-            <div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">
+            <div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100" role="list" aria-label="Demo accounts">
               {DEMO_ACCOUNTS.map(acc => (
                 <button
                   key={acc.role}
                   type="button"
+                  role="listitem"
                   onClick={() => { setEmail(acc.email); setPassword(acc.password); }}
+                  aria-label={`Fill ${acc.role} credentials: ${acc.email}`}
                   className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors text-left"
                 >
                   <span className={`w-6 h-6 rounded-full ${acc.color} flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0`}>

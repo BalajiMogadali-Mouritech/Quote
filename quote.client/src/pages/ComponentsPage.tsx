@@ -52,7 +52,7 @@ export default function ComponentsPage() {
           <p className="text-gray-500 text-sm">Manage the master list of cost components</p>
         </div>
         {canManageProducts && (
-          <button onClick={() => { resetForm(); setEditing(null); setShowForm(true); }} className="btn-primary">
+          <button onClick={() => { resetForm(); setEditing(null); setShowForm(true); }} className="btn-primary" aria-label="Add new component">
             + Add Component
           </button>
         )}
@@ -61,25 +61,25 @@ export default function ComponentsPage() {
       {showForm && canManageProducts && (
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 mb-5">
           <h2 className="font-semibold mb-4">{editing ? 'Edit Component' : 'New Component'}</h2>
-          <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3">
+          <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3" aria-label={editing ? 'Edit component form' : 'New component form'}>
             <div>
-              <label className="label">Type</label>
-              <select className="input" value={form.componentType} onChange={e => setForm(p => ({ ...p, componentType: e.target.value }))}>
+              <label htmlFor="comp-type" className="label">Type</label>
+              <select id="comp-type" className="input" value={form.componentType} onChange={e => setForm(p => ({ ...p, componentType: e.target.value }))}>
                 <option>Equipment</option>
                 <option>Labour</option>
               </select>
             </div>
             <div>
-              <label className="label">Name</label>
-              <input className="input" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} required />
+              <label htmlFor="comp-name" className="label">Name</label>
+              <input id="comp-name" className="input" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} required aria-required="true" />
             </div>
             <div>
-              <label className="label">Description</label>
-              <input className="input" value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} />
+              <label htmlFor="comp-desc" className="label">Description</label>
+              <input id="comp-desc" className="input" value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} />
             </div>
             <div>
-              <label className="label">Default Cost ($)</label>
-              <input type="number" step="0.01" className="input" value={form.defaultCost} onChange={e => setForm(p => ({ ...p, defaultCost: e.target.value }))} required />
+              <label htmlFor="comp-cost" className="label">Default Cost ($)</label>
+              <input id="comp-cost" type="number" step="0.01" className="input" value={form.defaultCost} onChange={e => setForm(p => ({ ...p, defaultCost: e.target.value }))} required aria-required="true" />
             </div>
             {editing && (
               <div className="col-span-2">
@@ -100,7 +100,7 @@ export default function ComponentsPage() {
       )}
 
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <table className="w-full text-sm">
+        <table className="w-full text-sm" aria-label="Master components list">
           <thead className="bg-gray-50 border-b">
             <tr>
               {['Type', 'Name', 'Description', 'Default Cost', 'Status', ...(canManageProducts ? [''] : [])].map(h => (

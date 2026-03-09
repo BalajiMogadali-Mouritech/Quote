@@ -21,10 +21,17 @@ const STATUS_META: Record<string, { badge: string; dot: string }> = {
 
 function StatusBadge({ status }: { status: string }) {
   const m = STATUS_META[status] ?? STATUS_META.Draft;
+  const statusLabels: Record<string, string> = {
+    Draft: '✏ Draft',
+    Submitted: '⏳ Submitted',
+    Approved: '✓ Approved',
+    Rejected: '✗ Rejected',
+    Finalized: '■ Finalized',
+  };
   return (
-    <span className={m.badge}>
-      <span className={`w-1.5 h-1.5 rounded-full ${m.dot}`} />
-      {status}
+    <span className={m.badge} role="status">
+      <span className={`w-1.5 h-1.5 rounded-full ${m.dot}`} aria-hidden="true" />
+      <span aria-label={`Status: ${status}`}>{statusLabels[status] ?? status}</span>
     </span>
   );
 }
@@ -66,8 +73,8 @@ interface StatCardProps {
 
 function StatCard({ label, value, sub, iconBg, icon, accent = 'border-l-blue-500' }: StatCardProps) {
   return (
-    <div className={`stat-card border-l-4 ${accent}`}>
-      <div className={`stat-icon ${iconBg}`}>{icon}</div>
+    <div className={`stat-card border-l-4 ${accent}`} role="group" aria-label={`${label}: ${value}${sub ? `, ${sub}` : ''}`}>
+      <div className={`stat-icon ${iconBg}`} aria-hidden="true">{icon}</div>
       <div className="min-w-0">
         <p className="text-xs text-slate-500 font-semibold uppercase tracking-wide">{label}</p>
         <p className="text-2xl font-bold text-slate-900 mt-0.5 leading-none">{value}</p>
@@ -81,7 +88,8 @@ function StatCard({ label, value, sub, iconBg, icon, accent = 'border-l-blue-500
 
 function TableSkeleton({ rows = 5, cols = 6 }: { rows?: number; cols?: number }) {
   return (
-    <div className="divide-y divide-slate-100">
+    <div className="divide-y divide-slate-100" role="status" aria-label="Loading data">
+      <span className="sr-only">Loading...</span>
       {Array.from({ length: rows }).map((_, r) => (
         <div key={r} className="px-5 py-3.5 flex gap-4">
           {Array.from({ length: cols }).map((_, c) => (
@@ -202,7 +210,9 @@ function SalesRepDashboard({ quotes, isLoading, navigate }: { quotes: any[]; isL
               </thead>
               <tbody>
                 {drafts.slice(0, 5).map((q: any) => (
-                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}>
+                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/quotes/${q.id}`); }}}
+                    tabIndex={0} role="link" aria-label={`Draft quote ${q.quoteId}: ${q.quoteName}`}>
                     <td className="font-mono text-blue-600 text-xs font-semibold">{q.quoteId}</td>
                     <td className="font-medium text-slate-800">{q.quoteName}</td>
                     <td className="text-slate-600">{q.customerName}</td>
@@ -235,7 +245,9 @@ function SalesRepDashboard({ quotes, isLoading, navigate }: { quotes: any[]; isL
               </thead>
               <tbody>
                 {rejected.slice(0, 3).map((q: any) => (
-                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}>
+                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/quotes/${q.id}`); }}}
+                    tabIndex={0} role="link" aria-label={`Rejected quote ${q.quoteId}: ${q.quoteName}`}>
                     <td className="font-mono text-blue-600 text-xs font-semibold">{q.quoteId}</td>
                     <td className="font-medium text-slate-800">{q.quoteName}</td>
                     <td className="text-slate-600">{q.customerName}</td>
@@ -269,7 +281,9 @@ function SalesRepDashboard({ quotes, isLoading, navigate }: { quotes: any[]; isL
               </thead>
               <tbody>
                 {recent.map((q: any) => (
-                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}>
+                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/quotes/${q.id}`); }}}
+                    tabIndex={0} role="link" aria-label={`Quote ${q.quoteId}: ${q.quoteName}, status ${q.status}`}>
                     <td className="font-mono text-blue-600 text-xs font-semibold">{q.quoteId}</td>
                     <td className="font-medium text-slate-800">{q.quoteName}</td>
                     <td className="text-slate-600">{q.customerName}</td>
@@ -424,7 +438,9 @@ function ManagerDashboard({ quotes, isLoading, navigate, isAdmin }: {
               </thead>
               <tbody>
                 {pending.map((q: any) => (
-                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}>
+                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/quotes/${q.id}`); }}}
+                    tabIndex={0} role="link" aria-label={`Pending approval: ${q.quoteId} ${q.quoteName} by ${q.createdByName}`}>
                     <td className="font-mono text-blue-600 text-xs font-semibold">{q.quoteId}</td>
                     <td className="font-medium text-slate-800">{q.quoteName}</td>
                     <td className="text-slate-600">{q.customerName}</td>
@@ -547,7 +563,9 @@ function ManagerDashboard({ quotes, isLoading, navigate, isAdmin }: {
               </thead>
               <tbody>
                 {recent.map((q: any) => (
-                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}>
+                  <tr key={q.id} className="cursor-pointer" onClick={() => navigate(`/quotes/${q.id}`)}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/quotes/${q.id}`); }}}
+                    tabIndex={0} role="link" aria-label={`Quote ${q.quoteId}: ${q.quoteName}, status ${q.status}`}>
                     <td className="font-mono text-blue-600 text-xs font-semibold">{q.quoteId}</td>
                     <td className="font-medium text-slate-800">{q.quoteName}</td>
                     <td className="text-slate-600">{q.customerName}</td>
